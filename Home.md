@@ -104,7 +104,17 @@ Adds a class to the current field **without** overwriting any existing one. This
 
     Former::text('foo')->value([string])
 
-Sets the field value to something
+Sets the field value to something. This will be overwritten by POST data, **but will overwrite calls to `Former::populate`**.
+
+    Former::text('foo')->defaultValue([string])
+
+Sets a default value for a field — a text present in it but that will get overwritten by calls to `Form::populate` or POST data.
+
+**Basically Former looks for values in that order :**
+* POST data
+* Field->value()
+* Former::populate()
+* Field->defaultValue()
 
     Former::text('foo')->[attribute]([value])
 
