@@ -20,6 +20,10 @@ By default Former tries to translate most labels, legends and help texts. For th
 
 A class to add to fields that are set as required.
 
+    Former::$defaultFormType = [horizontal|vertical|inline|search]
+
+By default when you call `Former::open` a fallback form type gets assigned to the form – this is the option that says which one is that type. It can be any of those values, or null if you want don't want to use Bootstrap's form classes.
+
 ### Helpers
 
     Former::populate([array])
