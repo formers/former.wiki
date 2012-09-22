@@ -32,7 +32,7 @@ Populates the fields with an array of values **or** an Eloquent object.
 
     Former::withErrors([Validator/Message])
 
-If you have an `$errors` variable from a failed validation, you can feed it to this method and it will automatically set the corresponding fields as incorrect and display the error message right next to them. This is if you're calling `withErrors` in your view. If you're in the controller, you can simply pass the `$validator` object to Former and it will work jsut the same.
+If you have an `$errors` variable from a failed validation, Former will automatically fetch it from Session and set the corresponding fields as incorrect and display the error message right next to them. This is if you're calling `withErrors` in your view. If you're in the controller, you can simply pass the `$validator` object to Former and it will work jsut the same.
 
     Former::withRules([array])
 
