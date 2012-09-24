@@ -1,5 +1,23 @@
 # Former
 
+# Anatomy of Former
+
+- Former
+    - Field
+        - Hidden
+        - Input
+        - Select
+        - Textarea
+        - Uneditable
+    - Checkable
+        - Checkbox
+        - Radio
+    - ControlGroup
+    - Form
+    - Helpers
+
+# Description of each method
+
 ## Former\Former
 
 This class is the main class - it is your interface for everything in Former. Now of course, Former makes you interact with its subclasses which means you can not only use its methods but the methods of each class used by Former.
@@ -8,39 +26,43 @@ This class is the main class - it is your interface for everything in Former. No
 
 This is a set of options that can be set to modify Former's behavior.
 
-    Former::$useBootstrap = [true|false]
+    Former::$useBootstrap = [boolean] (true)
 
 Allows you to decide whether you want Former to use Bootstrap's syntax in its output or not. If set to false, you will not have access to any method used by the ControlGroup class.
 
-    Former::$translateFrom = [string] // Defaults to 'validation.attributes'
+    Former::$translateFrom = [string] (validation.attributes)
 
 By default Former tries to translate most labels, legends and help texts. For that it first tries to translate the string passed as is, and then it tries to look in a special place that can be defined with this variable - defaulting to 'validation.attributes.mykey'.
 
-    Former::$requiredClass = [string]
+    Former::$requiredClass = [string] (required)
 
 A class to add to fields that are set as required.
 
-    Former::$defaultFormType = [horizontal|vertical|inline|search]
+    Former::$defaultFormType = [horizontal|vertical|inline|search] (horizontal)
 
 By default when you call `Former::open` a fallback form type gets assigned to the form – this is the option that says which one is that type. It can be any of those values, or null if you want don't want to use Bootstrap's form classes.
 
+    Former::$fetchErrors = [boolean] (true)
+
+Whenever you call the `open` method, if this option is set to true, Former will look into the Session array for a `Message` objects that would have been created by the `->with_errors()` method of `Redirect`. Which means that if on failed validation you do `Redirect::to()->with_errors()`, Former will automatically fetch said errors and display them on the corresponding fields without having to type anything.
+
 ### Helpers
 
-    Former::populate([array])
+    Former::populate([array|Eloquent])
 
 Populates the fields with an array of values **or** an Eloquent object.
 
-    Former::withErrors([Validator/Message])
+    Former::withErrors([Validator])
 
-If you have an `$errors` variable from a failed validation, Former will automatically fetch it from Session and set the corresponding fields as incorrect and display the error message right next to them. This is if you're calling `withErrors` in your view. If you're in the controller, you can simply pass the `$validator` object to Former and it will work jsut the same.
+If you have an `$errors` variable from a failed validation, Former will automatically fetch it from Session and set the corresponding fields as incorrect and display the error message right next to them. This is if you're calling `withErrors` in your view. If you're in the controller, you can simply pass the `$validator` object to Former and it will work just the same.
 
     Former::withRules([array])
 
 Let you pass an array of Laravel rules to Former, to let it try and apply those rules live with HTML attributes such as `pattern`, `maxlength`, etc.
 
-    Former::useBootstrap()
+    Former::useBootstrap([boolean])
 
-Alias for `Former::$useBootstrap = true`.
+Alias for `Former::$useBootstrap = [boolean]`.
 
 ### Form builders
 
@@ -57,23 +79,22 @@ The `open` method mirrors Laravel's, which means you can refer to the doc for it
     Former::open_for_files()
     Former::secure_vertical_open_for_files()
 
+You can mix it up however you want as long as each block remain intact (ie. you can't do `secure_files_open_for_vertical` because that makes no fucking sense).
+
     Form::close()
 
 Pretty straightforward, simply prints out a `</form>` tag. No argument or nothing.
 
     Form::actions([string, ...])
 
-Here again, this mirrors Bootstrapper's `actions()` function which creates a `<div class='form-actions'>` tag to wrap your submit/reset/back/etc buttons. The only difference is with Bootstrapper to write multiple buttons you'd create an array, with Former you simply use multiple arguments
+Creates a `<div class='form-actions'>` tag to wrap your submit/reset/back/etc buttons. To output multiple buttons simply use multiple arguments
 
-    // Bootstrapper
-    Form::actions(array( Buttons::submit('Submit'), Buttons::reset('Reset') ))
-
-    // Former
+    // Buttons class from Bootstrapper
     Form::actions( Buttons::submit('Submit'), Buttons::reset('Reset') )
 
 ### Field builders
 
-And the one you'll be using the two thirds of the time :
+And the one class you'll be using the two thirds of the time :
 
     Former::[classes]_[field]
 
@@ -99,6 +120,8 @@ But can't do this :
 
     echo Former::text('foo')
     Former::class('myclass')
+
+Because fields are like little birds and once they fly away you can't get take care of them anymore.
 
 ### Interactions with the attributes
 
@@ -180,4 +203,32 @@ Prepends one or more icons/text/buttons to the current field. Those functions us
 
 All classes related to Input-type fields.
 
-[WIP]
+    Form::text('foo')->useDatalist([array])
+
+Creates a `<datalist>` tag and links it to the field in order to create a select/text mix.
+
+## Former\Fields\Select
+
+All classes related to Select-type fields (select, multiselect, etc)
+
+    Form::select('foo')->options([array], [selected])
+
+Populates a `<select>` field with an array of options, where **key** will be the option's *value* and **value** will be its *text*. It sounds retarted explained like that but it means the following :
+
+    Form::select('clients')->options(array(
+        1  => 'Max',
+        3  => 'Clémence',
+        12 => 'Jean Valjean'
+    ));
+
+    <select name="foo">
+        <option value="1">Max</option>
+        <option value="3">Clémence</option>
+        <option value="12">Jean Valjean</option>
+    </select>
+
+Which looks really natural : you select a client's name and get it's ID in return. The second parameters allows to preselect one option, per example if in the above example we'd done `->options($clients, 3)` then Clémence would have been selected.
+
+    Former::select('foo')->select(3)
+
+Alias for `->value()`, selects an option.
