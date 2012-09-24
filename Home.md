@@ -232,3 +232,7 @@ Which looks really natural : you select a client's name and get it's ID in retur
     Former::select('foo')->select(3)
 
 Alias for `->value()`, selects an option.
+
+    Former::select('foo')->fromQuery([array], [string], [string (id)])
+
+Populates a `<select>` field with the results of a Fluent/Eloquent query. Second argument is the attribute used by Former for the options text, third argument is the attribute used by Former for the options value (defaults to the `id` attribute).
