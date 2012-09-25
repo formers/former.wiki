@@ -85,16 +85,16 @@ The `open` method mirrors Laravel's, which means you can refer to the doc for it
 
 You can mix it up however you want as long as each block remain intact (ie. you can't do `secure_files_open_for_vertical` because that makes no fucking sense).
 
-    Form::close()
+    Former::close()
 
 Pretty straightforward, simply prints out a `</form>` tag. No argument or nothing.
 
-    Form::actions([string, ...])
+    Former::actions([string, ...])
 
 Creates a `<div class='form-actions'>` tag to wrap your submit/reset/back/etc buttons. To output multiple buttons simply use multiple arguments
 
     // Buttons class from Bootstrapper
-    Form::actions( Buttons::submit('Submit'), Buttons::reset('Reset') )
+    Former::actions( Buttons::submit('Submit'), Buttons::reset('Reset') )
 
 ### Field builders
 
@@ -139,7 +139,7 @@ Sets the field value to something. This will be overwritten by POST data, **but 
 
     Former::text('foo')->value([string])
 
-Sets a default value for a field — a text present in it but that will get overwritten by calls to `Form::populate` or POST data.
+Sets a default value for a field — a text present in it but that will get overwritten by calls to `Former::populate` or POST data.
 
     Former::text('foo')->[attribute]([value])
 
@@ -207,7 +207,9 @@ Prepends one or more icons/text/buttons to the current field. Those functions us
 
 All classes related to Input-type fields.
 
-    Form::text('foo')->useDatalist([array])
+    Former::text('foo')->useDatalist([array])
+
+    Former::text('foo')->useDatalist([Query], [string], [string (id)])
 
 Creates a `<datalist>` tag and links it to the field in order to create a select/text mix.
 
@@ -215,11 +217,11 @@ Creates a `<datalist>` tag and links it to the field in order to create a select
 
 All classes related to Select-type fields (select, multiselect, etc)
 
-    Form::select('foo')->options([array], [selected])
+    Former::select('foo')->options([array], [selected])
 
 Populates a `<select>` field with an array of options, where **key** will be the option's *value* and **value** will be its *text*. It sounds retarted explained like that but it means the following :
 
-    Form::select('clients')->options(array(
+    Former::select('clients')->options(array(
         1  => 'Max',
         3  => 'Clémence',
         12 => 'Jean Valjean'
