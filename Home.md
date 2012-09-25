@@ -64,6 +64,10 @@ Let you pass an array of Laravel rules to Former, to let it try and apply those 
 
 Alias for `Former::$useBootstrap = [boolean]`.
 
+    $error = Former::getErrors([string])
+
+Equivalent to `$error = isset($errors) ? $errors->first('field') : null`.
+
 ### Form builders
 
     Former::legend([string])
