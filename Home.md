@@ -26,10 +26,6 @@ This class is the main class - it is your interface for everything in Former. No
 
 This is a set of options that can be set to modify Former's behavior.
 
-    Former::$useBootstrap = [boolean] (true)
-
-Allows you to decide whether you want Former to use Bootstrap's syntax in its output or not. If set to false, you will not have access to any method used by the ControlGroup class.
-
     Former::$translateFrom = [string] (validation.attributes)
 
 By default Former tries to translate most labels, legends and help texts. For that it first tries to translate the string passed as is, and then it tries to look in a special place that can be defined with this variable - defaulting to 'validation.attributes.mykey'.
@@ -60,9 +56,9 @@ If you have an `$errors` variable from a failed validation, Former will automati
 
 Let you pass an array of Laravel rules to Former, to let it try and apply those rules live with HTML attributes such as `pattern`, `maxlength`, etc.
 
-    Former::useBootstrap([boolean])
+    Former::framework([bootstrap|zurb|null])
 
-Alias for `Former::$useBootstrap = [boolean]`.
+Select which CSS framework Former should use for its syntax – each gives you more or less access to the available methods. Per example you can't use Bootstrap's `->blockHelp` method while using Zurb, etc.
 
     $error = Former::getErrors([string])
 
