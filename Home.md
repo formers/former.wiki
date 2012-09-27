@@ -46,6 +46,10 @@ By default when you call `Former::open` a fallback form type gets assigned to th
 
 Whenever you call the `open` method, if this option is set to true, Former will look into the Session array for a `Message` objects that would have been created by the `->with_errors()` method of `Redirect`. Which means that if on failed validation you do `Redirect::to()->with_errors()`, Former will automatically fetch said errors and display them on the corresponding fields without having to type anything.
 
+    Former::$automaticLabel = [boolean] (true)
+
+Allows the user to turn on or off the automatic labeling feature. When it's on, if you give per example `foo` as a field name and no label, Former will assume `foo` is also to be used as label. Former will then attempt to translate it, capitalize it, and use it as label. With this option turned off, if no label is specific, no label tag will be printed out.
+
 ### Helpers
 
     Former::populate([array|Eloquent])
@@ -236,3 +240,4 @@ Alias for `->value()`, selects an option.
     Former::select('foo')->fromQuery([array], [string], [string (id)])
 
 Populates a `<select>` field with the results of a Fluent/Eloquent query. Second argument is the attribute used by Former for the options text, third argument is the attribute used by Former for the options value (defaults to the `id` attribute).
+Second argument defaults to the model's `__toString()` method, thirds defaults to the model's `get_key()` method.
