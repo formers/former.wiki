@@ -26,10 +26,6 @@ This class is the main class - it is your interface for everything in Former. No
 
 This is a set of options that can be set to modify Former's behavior.
 
-    Former::$useBootstrap = [boolean] (true)
-
-Allows you to decide whether you want Former to use Bootstrap's syntax in its output or not. If set to false, you will not have access to any method used by the ControlGroup class.
-
     Former::$translateFrom = [string] (validation.attributes)
 
 By default Former tries to translate most labels, legends and help texts. For that it first tries to translate the string passed as is, and then it tries to look in a special place that can be defined with this variable - defaulting to 'validation.attributes.mykey'.
@@ -64,9 +60,13 @@ If you have an `$errors` variable from a failed validation, Former will automati
 
 Let you pass an array of Laravel rules to Former, to let it try and apply those rules live with HTML attributes such as `pattern`, `maxlength`, etc.
 
-    Former::useBootstrap([boolean])
+    Former::framework([bootstrap|zurb|null])
 
-Alias for `Former::$useBootstrap = [boolean]`.
+Select which CSS framework Former should use for its syntax – each gives you more or less access to the available methods. Per example you can't use Bootstrap's `->blockHelp` method while using Zurb, etc.
+
+    $error = Former::getErrors([string])
+
+Equivalent to `$error = isset($errors) ? $errors->first('field') : null`.
 
 ### Form builders
 
@@ -85,16 +85,16 @@ The `open` method mirrors Laravel's, which means you can refer to the doc for it
 
 You can mix it up however you want as long as each block remain intact (ie. you can't do `secure_files_open_for_vertical` because that makes no fucking sense).
 
-    Form::close()
+    Former::close()
 
 Pretty straightforward, simply prints out a `</form>` tag. No argument or nothing.
 
-    Form::actions([string, ...])
+    Former::actions([string, ...])
 
 Creates a `<div class='form-actions'>` tag to wrap your submit/reset/back/etc buttons. To output multiple buttons simply use multiple arguments
 
     // Buttons class from Bootstrapper
-    Form::actions( Buttons::submit('Submit'), Buttons::reset('Reset') )
+    Former::actions( Buttons::submit('Submit'), Buttons::reset('Reset') )
 
 ### Field builders
 
@@ -139,7 +139,7 @@ Sets the field value to something. This will be overwritten by POST data, **but 
 
     Former::text('foo')->value([string])
 
-Sets a default value for a field — a text present in it but that will get overwritten by calls to `Form::populate` or POST data.
+Sets a default value for a field — a text present in it but that will get overwritten by calls to `Former::populate` or POST data.
 
     Former::text('foo')->[attribute]([value])
 
@@ -207,7 +207,9 @@ Prepends one or more icons/text/buttons to the current field. Those functions us
 
 All classes related to Input-type fields.
 
-    Form::text('foo')->useDatalist([array])
+    Former::text('foo')->useDatalist([array])
+
+    Former::text('foo')->useDatalist([Query], [string], [string (id)])
 
 Creates a `<datalist>` tag and links it to the field in order to create a select/text mix.
 
@@ -215,11 +217,11 @@ Creates a `<datalist>` tag and links it to the field in order to create a select
 
 All classes related to Select-type fields (select, multiselect, etc)
 
-    Form::select('foo')->options([array], [selected])
+    Former::select('foo')->options([array], [selected])
 
 Populates a `<select>` field with an array of options, where **key** will be the option's *value* and **value** will be its *text*. It sounds retarted explained like that but it means the following :
 
-    Form::select('clients')->options(array(
+    Former::select('clients')->options(array(
         1  => 'Max',
         3  => 'Clémence',
         12 => 'Jean Valjean'
