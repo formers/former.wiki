@@ -26,27 +26,27 @@ This class is the main class - it is your interface for everything in Former. No
 
 This is a set of options that can be set to modify Former's behavior.
 
-    Former::option('translate_from', [string]) ('validation.attributes')
+    Former::config('translate_from', [string]) ('validation.attributes')
 
 By default Former tries to translate most labels, legends and help texts. For that it first tries to translate the string passed as is, and then it tries to look in a special place that can be defined with this variable - defaulting to 'validation.attributes.mykey'.
 
-    Former::option('required_class', [string]) ('required')
+    Former::config('required_class', [string]) ('required')
 
 A class to add to fields that are set as required.
 
-    Former::option('default_form_type', [horizontal|vertical|inline|search]) ('horizontal')
+    Former::config('default_form_type', [horizontal|vertical|inline|search]) ('horizontal')
 
 By default when you call `Former::open` a fallback form type gets assigned to the form – this is the option that says which one is that type. It can be any of those values, or null if you want don't want to use Bootstrap's form classes.
 
-    Former::option('fetch_errors', [boolean]) (true)
+    Former::config('fetch_errors', [boolean]) (true)
 
 Whenever you call the `open` method, if this option is set to true, Former will look into the Session array for a `Message` objects that would have been created by the `->with_errors()` method of `Redirect`. Which means that if on failed validation you do `Redirect::to()->with_errors()`, Former will automatically fetch said errors and display them on the corresponding fields without having to type anything.
 
-    Former::option('automatic_label', [boolean]) (true)
+    Former::config('automatic_label', [boolean]) (true)
 
 Allows the user to turn on or off the automatic labeling feature. When it's on, if you give per example `foo` as a field name and no label, Former will assume `foo` is also to be used as label. Former will then attempt to translate it, capitalize it, and use it as label. With this option turned off, if no label is specific, no label tag will be printed out.
 
-    Former::option('live_validation', [boolean]) (true)
+    Former::config('live_validation', [boolean]) (true)
 
 Whether Former should try to apply Laravel's Validator rules as live validation attributes.
 
