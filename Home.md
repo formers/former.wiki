@@ -12,8 +12,10 @@
     - Checkable
         - Checkbox
         - Radio
+    - Config
     - ControlGroup
     - Form
+    - Framework
     - Helpers
 
 # Description of each method
