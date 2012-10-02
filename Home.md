@@ -12,8 +12,10 @@
     - Checkable
         - Checkbox
         - Radio
+    - Config
     - ControlGroup
     - Form
+    - Framework
     - Helpers
 
 # Description of each method
@@ -186,6 +188,16 @@ Set the current radios and checkboxes as inline, or stacked (vertical)
     Former::checkbox('foo')->text('bar')
 
 If you're printing only a single checkbox/radio, it's easier to use this method to set the text that will be appended to it.
+
+    Former::checkbox('foo')->check()
+    Former::radio('foo')->check()
+
+    Former::checkboxes('foo')->checkboxes('foo', 'bar')->check('foo_0')
+
+    Former::radios('foo')->checkboxes('foo', 'bar')->check(0)
+
+The check method allows you to check a one-off checkable element, or to check one in a group of checkable elements. Now for single elements you just call `check()` without arguments – but when you're using a group you need to specify which element is going to be checked. This is done differently if you're creating radios or checkboxes. Why ? Because checkboxes can only be differentiated by their field name, while radio elements can only be differentiated by their value.
+So that's it, for checkboxes you specify the name of the one you want to see checked, and for radios you specify its value.
 
 ## Former\ControlGroup
 
