@@ -52,6 +52,10 @@ Allows the user to turn on or off the automatic labeling feature. When it's on, 
 
 Whether Former should try to apply Laravel's Validator rules as live validation attributes.
 
+    Former::config('push_checkboxes', [boolean]) (true)
+
+Whether checkboxes should always be present in the POST data, no matter if you checked them or not
+
 ### Helpers
 
     Former::populate([array|Eloquent])
