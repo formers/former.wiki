@@ -2,21 +2,51 @@
 
 # Anatomy of Former
 
-- Former
-    - Field
-        - Hidden
-        - Input
-        - Select
-        - Textarea
-        - Uneditable
-    - Checkable
-        - Checkbox
-        - Radio
-    - Config
-    - ControlGroup
-    - Form
-    - Framework
-    - Helpers
+Bare with me, there are a lot of classes but it all makes sense once you read what they do :
+
+- **Former** : The main class, mostly handles configuration and interactions between the form parts
+- **FormerServiceProvider** : The Service Provider for Laravel 4
+- **Helpers** : A set of static helpers used troughout the library
+- **Dispatch** : Catches the call you do the `Former` facade and dispatches them to the right classes
+- **LiveValidation** : Handles live validation of fields and translation of rules into attributes
+- **Populator** : A value container from which Former gets/sets the fields values
+- **Traits**
+    - **Checkable** : Common methods and properties to radios and checkboxes
+    - **Field** : Common methods and properties to all fields
+    - **FormerObject** : A base object extended by the traits above, handles dynamic attributes and stuff
+    - **Framework** : Common methods and properties to all frameworks
+- **Interfaces** : Required methods by all fields an frameworks
+    - **FieldInterface**
+    - **FrameworkInterface**
+- **Framework** : These classes generate the right markup according to the framework in use
+    - **Nude**
+    - **TwitterBootstrap**
+    - **ZurbFoundation**
+- **Form** : All the classes underneath handle the actual markup and elements of a form
+    - **Actions** : Handles the actions blocks where submit buttons and all are found
+    - **Elements** : Various form elements that are neither fields nor actions (legends, etc)
+    - **Form** : Handles the form opening and closing and the methods that go with it
+    - **Group** : Wraps fields and provide field states, errors fetching and such
+    - **Fields** : The field classes, each handle one kind of field. The names say it all
+        - **Button**
+        - **Checkbox**
+        - **File**
+        - **Hidden**
+        - **Input**
+        - **Radio**
+        - **Select**
+        - **Textarea**
+        - **Uneditable**
+- **Facades** : Various entry points that smooth out the experience across environments
+    - **Agnostic** : The base facade used by Former outside of any framework
+    - **FormerBuilder** : Common methods and building blocks for all facades to use
+    - **Illuminate** : The Laravel 4 facade, hooks up Former to the various components (localization etc)
+    - **LaravelThree** : The Laravel 3 facade, hooks up Former to the various components (localization etc)
+    - **Legacy** : A set of redirector classes that unify the interface between Laravel 3 and 4
+        - **Config**
+        - **Redirector**
+        - **Session**
+        - **Translator**
 
 # Description of each method
 
