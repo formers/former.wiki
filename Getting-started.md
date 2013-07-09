@@ -22,7 +22,7 @@ $form .= Former::close();
 ### Under Laravel 3
 
 Clone the `laravel3` branch of the repo in your `bundles` folder and add `'former' => array('auto' => true)` to your bundles file.
-Then add as an alias `'Former' => 'Former\Facades\LaravelThree'` in your application file and you're good to go !
+Then add as an alias `'Former' => 'Former\Facades\Former'` in your application file and you're good to go !
 
 ### Under Laravel 4
 
@@ -36,7 +36,7 @@ Add Former's service provider to your Laravel application in `app/config/app.php
 
 Add then alias Former's main class by adding its facade to the `aliases` array in the same file :
 
-    'Former' => 'Former\Facades\Illuminate',
+    'Former' => 'Former\Facades\Former',
 
 ### With Package installer
 
@@ -47,7 +47,7 @@ Simply do `artisan package:install anahkiasen:former`
 Same as for Laravel 4, add Former to your Composer file. Then do this :
 
 ```php
-use Former\Facades\Agnostic as Former;
+use Former\Facades\Former;
 ```
 
 And you're done.
