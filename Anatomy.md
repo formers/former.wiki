@@ -201,6 +201,10 @@ The second way is not the cleanest per say but is still useful if you have to se
 
 Sets the label of a field to a string. If you're using Bootstrap this has a specific meaning since the label that will be created will automatically have the class `control-label`.
 
+    Former::text('foo')->addGroupClass('bar')
+
+Adds specified class attributes to the parent control-group.
+
 ### Helpers
 
     $textField = Former::text('foo')->require()
