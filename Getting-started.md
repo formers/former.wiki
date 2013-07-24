@@ -40,7 +40,7 @@ Add then alias Former's main class by adding its facade to the `aliases` array i
 
 ### With Package installer
 
-Simply do `artisan package:install anahkiasen:former`
+Simply do `artisan package:install anahkiasen/former:dev-master`
 
 ### Outside of a framework
 
