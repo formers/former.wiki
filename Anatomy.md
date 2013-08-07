@@ -131,8 +131,8 @@ Pretty straightforward, simply prints out a `</form>` tag. No argument or nothin
 
 Creates a `<div class='form-actions'>` tag to wrap your submit/reset/back/etc buttons. To output multiple buttons simply use multiple arguments
 
-    // Buttons class from Bootstrapper
-    Former::actions( Buttons::submit('Submit'), Buttons::reset('Reset') )
+    // Button class from Bootstrapper
+    Former::actions( Button::submit('Submit'), Button::reset('Reset') )
 
 ### Field builders
 
