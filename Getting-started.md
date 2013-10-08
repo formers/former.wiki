@@ -41,7 +41,7 @@ Add then alias Former's main class by adding its facade to the `aliases` array i
 
 ### With Package installer
 
-Simply do `artisan package:install anahkiasen/former:dev-master`
+Simply do `php artisan config:publish anahkiasen/former`
 
 ### Outside of a framework
 
