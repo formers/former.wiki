@@ -73,7 +73,7 @@ if($validation->fails()) {
 ```php
 if($validation->fails()) {
   return Redirect::to('login')
-    ->with_errors($validation);
+    ->withErrors($validation);
 }
 ```
 
