@@ -1,6 +1,7 @@
 # Features
 ## Table of Contents  
-- [Bootstrap and Foundation Integration](#out-of-the-box-integration-to-bootstrap-and-foundation)  
+- [Bootstrap and Foundation Integration](#out-of-the-box-integration-to-bootstrap-and-foundation)
+  - [Custom Framework](#custom-framework)
 - [Ties-in with Laravel's Validator](#ties-in-with-laravel-s-validator)  
 - [Form Populating](#form-populating)  
 - [Datalists](#datalists)  
@@ -34,7 +35,7 @@ What you actually get is the following output (with Bootstrap) :
 </div>
 ```
 
-By default Former will use Twitter Bootstrap for its syntax but you can select which framework to use with the method `Former::framework()`. For the moment Former supports `'TwitterBootstrap'`, `'ZurbFoundation'` and `'Nude'` (for no framework). You may also use a custom framework.
+By default Former will use Twitter Bootstrap for its syntax but you can select which framework to use with the method `Former::framework()`. For the moment Former supports `'TwitterBootstrap'`, `'ZurbFoundation'` and `'Nude'` (for no framework). 
 
 ```php
 // Turn off Bootstrap syntax
@@ -43,8 +44,6 @@ Former::framework('Nude');
 // Turn it on again (MAKE UP YOUR MIND JEEZ)
 Former::framework('TwitterBootstrap');
 
-// Custom framework
-Former::framework('CustomNameSpace\YourFramework');
 ```
 
 
@@ -64,6 +63,15 @@ Outputs :
   <input class="four" type="text" name="foo" id="foo">
   <small>Bar</small>
 </div>
+```
+### Custom Framework
+
+You may also implement your own framework/way of doing this by setting a custom class for ``Former::framework()`` Like so:
+
+```php
+
+// Custom framework
+Former::framework('CustomNameSpace\YourFramework');
 ```
 
 ## Ties-in with Laravel's Validator
