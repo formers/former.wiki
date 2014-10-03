@@ -1,4 +1,11 @@
 # Features
+## Table of Contents  
+- [Bootstrap and Foundation Integration](#out-of-the-box-integration-to-bootstrap-and-foundation)  
+- [Ties-in with Laravel's Validator](#ties-in-with-laravel-s-validator)  
+- [Form Populating](#form-populating)  
+- [Datalists](#datalists)  
+- [Checkboxes and radios](#checkboxes-and-radios ) 
+- [Localization helpers](#localization-helpers) 
 
 ## Out-of-the-box integration to Bootstrap and Foundation
 
@@ -27,7 +34,7 @@ What you actually get is the following output (with Bootstrap) :
 </div>
 ```
 
-By default Former will use Twitter Bootstrap for its syntax but you can select which framework to use with the method `Former::framework()`. For the moment Former supports `'TwitterBootstrap'`, `'ZurbFoundation'` and `'Nude'` (for no framework).
+By default Former will use Twitter Bootstrap for its syntax but you can select which framework to use with the method `Former::framework()`. For the moment Former supports `'TwitterBootstrap'`, `'ZurbFoundation'` and `'Nude'` (for no framework). You may also use a custom framework.
 
 ```php
 // Turn off Bootstrap syntax
@@ -35,7 +42,11 @@ Former::framework('Nude');
 
 // Turn it on again (MAKE UP YOUR MIND JEEZ)
 Former::framework('TwitterBootstrap');
+
+// Custom framework
+Former::framework('CustomNameSpace\YourFramework');
 ```
+
 
 Here is an example of code for Foundation :
 
