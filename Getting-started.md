@@ -20,18 +20,11 @@ $form .= Former::close();
 
 ## Installation
 
-### Under Laravel 3
+### On Laravel
 
-Clone the `laravel3` branch of the repo in your `bundles` folder and add `'former' => array('auto' => true)` to your bundles file.
-Then add as an alias `'Former' => 'Former\Facades\Former'` in your application file and you're good to go !
+Installing Former is easy as hell. Just type `composer require anahkiaen/former` and you're good to go!
 
-### Under Laravel 4
-
-Installing Former is easy as hell. Add the following to your `composer.json` :
-
-    "anahkiasen/former": "dev-master"
-
-Add Former's service provider to your Laravel application in `app/config/app.php`. In the `providers` array add :
+Just need to add Former's service provider to your Laravel application in `app/config/app.php`. In the `providers` array add :
 
     'Former\FormerServiceProvider',
 
