@@ -13,7 +13,7 @@ Former is to be used as a View helper – meaning it provides for you a class th
 If you're using Twig or other more closed view templating systems, you can still use Former's classes outside :
 
 ```php
-$form = Former::open()->method('GET');
+$form = (string)Former::open()->method('GET');
 	$form .= Former::text('name')->required();
 $form .= Former::close();
 ```
