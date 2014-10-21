@@ -22,7 +22,7 @@ $form .= Former::close();
 
 ### On Laravel
 
-Installing Former is easy as hell. Just type `composer require anahkiaen/former` and you're good to go!
+Installing Former is easy as hell. Just type `composer require anahkiasen/former` and you're good to go!
 
 Just need to add Former's service provider to your Laravel application in `app/config/app.php`. In the `providers` array add :
 
