@@ -278,7 +278,7 @@ You can also set a maximum size easily by using either bits or bytes
 
 ```php
 Former::file('foo')->max(2, 'MB')
-Former::file('foo')->max(400, 'Ko')
+Former::file('foo')->max(400, 'Kb')
 Former::file('foo')->max(1, 'TB')
 ```
 
