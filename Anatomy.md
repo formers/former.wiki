@@ -296,6 +296,27 @@ Alias for `->value()`, selects an option.
 Populates a `<select>` field with the results of a Fluent/Eloquent query. Second argument is the attribute used by Former for the options text, third argument is the attribute used by Former for the options value (defaults to the `id` attribute).
 Second argument defaults to the model's `__toString()` method, thirds defaults to the model's `get_key()` method.
 
+Alternative use `fromQuery` for `Former::select`:
+```
+Former::select('foo')->fromQuery([array], [callable], [array])
+```
+Sample:
+```
+Former::select('foo')->fromQuery(
+    $collection,
+    function($model) {
+        return $model->id . $model->name;
+    },
+    [
+        'value' => 'id',
+        'data-test' => function($model) {
+            return $model->test_field;
+        }
+    ]
+);
+```
+Possible mixed use.
+
     Former::select('foo')->placeholder('Select one option...')
 
 Create a ghost option set as disabled by default to serve as placeholder for the select.
