@@ -305,9 +305,9 @@ Sample:
 Former::select('foo')->fromQuery(
     $collection,
     function($model) {
-        return $model->id . $model->name;
+        return $model->id . $model->name;//option text
     },
-    [
+    [//array option attributes
         'value' => 'id',
         'data-test' => function($model) {
             return $model->test_field;
