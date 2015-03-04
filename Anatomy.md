@@ -173,7 +173,7 @@ Adds a class to the current field **without** overwriting any existing one. This
 
     Former::text('foo')->forceValue([string])
 
-Sets the field value to something. This will be overwritten by POST data, **but will overwrite calls to `Former::populate`**.
+Forces the field value to a particular value, ignoring both POST data and `Former::populate()` values.
 
     Former::text('foo')->value([string])
 
