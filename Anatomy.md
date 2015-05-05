@@ -84,6 +84,10 @@ Whether Former should try to apply Laravel's Validator rules as live validation 
 
 Whether checkboxes should always be present in the POST data, no matter if you checked them or not
 
+    Former::setOption('TwitterBootstrap3.labelWidths', array('large' => 2, 'small' => 3)) ?>
+
+Set the Bootstrap label width for your form.
+
 ### Helpers
 
     Former::populate([array|Eloquent])
@@ -98,7 +102,7 @@ If you have an `$errors` variable from a failed validation, Former will automati
 
 Let you pass an array of Laravel rules to Former, to let it try and apply those rules live with HTML attributes such as `pattern`, `maxlength`, etc.
 
-    Former::framework([bootstrap|zurb|null])
+    Former::framework([TwitterBootstrap3|ZurbFoundation5|null])
 
 Select which CSS framework Former should use for its syntax – each gives you more or less access to the available methods. Per example you can't use Bootstrap's `->blockHelp` method while using Zurb, etc.
 
