@@ -361,6 +361,6 @@ All form classes encounter a problem at one point : what kind of data takes prec
 
 * The `->forceValue()` method wins over everything – it's a special branch of `->value()` created to force a value in a field no matter what happens
 * Next is POST data – if a user just typed something in a field, chances are this *is* what they want to see in it next time
-* Then any values set via `Former::text()->populate()`, so you can override any global population that was done.
+* Then any values set via `Former::text()->populate()`, so you can override any global population on a per-element basis.
 * Then any values set via `Former::populate()` – that means that if you're editing something or are repopulating with some value, it can be overwritten with `forceValue`
 * Finally the classic `->value()` gets the least priority – it is created for minimum and default field values and thus gets overwritten by population and POST data
