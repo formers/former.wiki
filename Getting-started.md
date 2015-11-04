@@ -26,7 +26,7 @@ Require Former package using Composer:
 
 Then run "composer update". Next modify your `app/config/app.php`. In the `providers` array add :
 
-    'Former\FormerServiceProvider',
+    Former\FormerServiceProvider::class
 
 Add then alias Former's main class by adding its facade to the `aliases` array in the same file :
 
