@@ -20,9 +20,9 @@ $form .= Former::close();
 
 ## Installation
 ### For Laravel 5
-Modify your composer.json and add:
+Require Former package using Composer:
 
-    "anahkiasen/former": "4.0.*@dev",
+    composer require anahkiasen/former:4.0.*@dev
 
 Then run "composer update". Next modify your `app/config/app.php`. In the `providers` array add :
 
