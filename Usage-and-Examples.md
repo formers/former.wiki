@@ -1,4 +1,4 @@
-## Former object types
+## Former element types
 
 ### Open
 
