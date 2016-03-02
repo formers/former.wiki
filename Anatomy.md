@@ -1,173 +1,61 @@
 # Anatomy of Former
 
-Bare with me, there are a lot of classes but it all makes sense once you read what they do :
+## Former objects
 
-- **Former** : The main class, mostly handles configuration and interactions between the form parts
-- **FormerServiceProvider** : The Service Provider for Laravel 4
-- **Helpers** : A set of static helpers used troughout the library
-- **Dispatch** : Catches the call you do the `Former` facade and dispatches them to the right classes
-- **LiveValidation** : Handles live validation of fields and translation of rules into attributes
-- **Populator** : A value container from which Former gets/sets the fields values
-- **Traits**
-    - **Checkable** : Common methods and properties to radios and checkboxes
-    - **Field** : Common methods and properties to all fields
-    - **FormerObject** : A base object extended by the traits above, handles dynamic attributes and stuff
-    - **Framework** : Common methods and properties to all frameworks
-- **Interfaces** : Required methods by all fields an frameworks
-    - **FieldInterface**
-    - **FrameworkInterface**
-- **Framework** : These classes generate the right markup according to the framework in use
-    - **Nude**
-    - **TwitterBootstrap**
-    - **ZurbFoundation**
-- **Form** : All the classes underneath handle the actual markup and elements of a form
-    - **Actions** : Handles the actions blocks where submit buttons and all are found
-    - **Elements** : Various form elements that are neither fields nor actions (legends, etc)
-    - **Form** : Handles the form opening and closing and the methods that go with it
-    - **Group** : Wraps fields and provide field states, errors fetching and such
-    - **Fields** : The field classes, each handle one kind of field. The names say it all
-        - **Button**
-        - **Checkbox**
-        - **File**
-        - **Hidden**
-        - **Input**
-        - **Radio**
-        - **Select**
-        - **Textarea**
-        - **Uneditable**
-- **Facades** : Various entry points that smooth out the experience across environments
-    - **Agnostic** : The base facade used by Former outside of any framework
-    - **FormerBuilder** : Common methods and building blocks for all facades to use
-    - **Illuminate** : The Laravel 4 facade, hooks up Former to the various components (localization etc)
-    - **LaravelThree** : The Laravel 3 facade, hooks up Former to the various components (localization etc)
-    - **Legacy** : A set of redirector classes that unify the interface between Laravel 3 and 4
-        - **Config**
-        - **Redirector**
-        - **Session**
-        - **Translator**
+All Former objects must be cast to a string or `->render()`'d in order to do anything useful.
 
-# Description of each method
+### Open
 
-## Former\Former
+```
+    <?= Former::open([
+      'url' => 'foo/bar',
+      'method' => 'put',
+      'route' => 'route.name',
+      'action' => 'Controller@method',
+      'files' => true,
+    ]) ?>
+```
 
-This class is the main class - it is your interface for everything in Former. Now of course, Former makes you interact with its subclasses which means you can not only use its methods but the methods of each class used by Former.
+Open also support some magic methods:
 
-### Options
+```
+    <?= Former::horizontal_open() ?>         # class="form-horizontal"
+    <?= Former::open_for_files() ?>          # enctype="multipart/form-data"
+    <?= Former::vertical_open_for_files() ?> # combines both
+```
 
-This is a set of options that can be set to modify Former's behavior.
+You can mix it up however you want as long as each block remain intact (ie. you can't do `secure_files_open_for_vertical` because that makes no sense). Former will also output the CSRF token automatically with the open tag.
 
-    Former::setOption('translate_from', [string]) ('validation.attributes')
+### Close
 
-By default Former tries to translate most labels, legends and help texts. For that it first tries to translate the string passed as is, and then it tries to look in a special place that can be defined with this variable - defaulting to 'validation.attributes.mykey'.
+```
+    <?= Former::close() ?> # Prints out a `</form>` tag.
+```
 
-    Former::setOption('required_class', [string]) ('required')
+### Actions / Buttons
 
-A class to add to fields that are set as required.
-
-    Former::setOption('default_form_type', [horizontal|vertical|inline|search]) ('horizontal')
-
-By default when you call `Former::open` a fallback form type gets assigned to the form – this is the option that says which one is that type. It can be any of those values, or null if you want don't want to use Bootstrap's form classes.
-
-    Former::setOption('fetch_errors', [boolean]) (true)
-
-Whenever you call the `open` method, if this option is set to true, Former will look into the Session array for a `Message` objects that would have been created by the `->with_errors()` method of `Redirect`. Which means that if on failed validation you do `Redirect::to()->with_errors()`, Former will automatically fetch said errors and display them on the corresponding fields without having to type anything.
-
-    Former::setOption('automatic_label', [boolean]) (true)
-
-Allows the user to turn on or off the automatic labeling feature. When it's on, if you give per example `foo` as a field name and no label, Former will assume `foo` is also to be used as label. Former will then attempt to translate it, capitalize it, and use it as label. With this option turned off, if no label is specific, no label tag will be printed out.
-
-    Former::setOption('live_validation', [boolean]) (true)
-
-Whether Former should try to apply Laravel's Validator rules as live validation attributes.
-
-    Former::setOption('push_checkboxes', [boolean]) (true)
-
-Whether checkboxes should always be present in the POST data, no matter if you checked them or not
-
-    Former::setOption('TwitterBootstrap3.labelWidths', array('large' => 2, 'small' => 3)) ?>
-
-Set the Bootstrap label width for your form.
-
-### Helpers
-
-    Former::populate([array|Eloquent])
-
-Populates the fields with an array of values **or** an Eloquent object.
-
-    Former::withErrors([Validator])
-
-If you have an `$errors` variable from a failed validation, Former will automatically fetch it from Session and set the corresponding fields as incorrect and display the error message right next to them. This is if you're calling `withErrors` in your view. If you're in the controller, you can simply pass the `$validator` object to Former and it will work just the same.
-
-    Former::withRules([array])
-
-Let you pass an array of Laravel rules to Former, to let it try and apply those rules live with HTML attributes such as `pattern`, `maxlength`, etc.
-
-    Former::framework([TwitterBootstrap3|ZurbFoundation5|null])
-
-Select which CSS framework Former should use for its syntax – each gives you more or less access to the available methods. Per example you can't use Bootstrap's `->blockHelp` method while using Zurb, etc.
-
-    $error = Former::getErrors([string])
-
-Equivalent to `$error = isset($errors) ? $errors->first('field') : null`.
-
-### Form builders
-
-    Former::legend([string])
-
-Opens a Bootstrap `<legend>` tag in your form – the string passed to Former can be a translation index since Former will attempt to translate it.
-
-    Former::open()
-
-The `open` method mirrors Laravel's, which means you can refer to the doc for it on Laravel's website. But it also support the magic methods introduced by Bootstrapper for backward compatibility :
-
-    Former::horizontal_open()
-    Former::secure_open()
-    Former::open_for_files()
-    Former::secure_vertical_open_for_files()
-
-You can mix it up however you want as long as each block remain intact (ie. you can't do `secure_files_open_for_vertical` because that makes no fucking sense).
-
-    Former::close()
-
-Pretty straightforward, simply prints out a `</form>` tag. No argument or nothing.
-
+```
     Former::actions([string, ...])
+```
 
 Creates a `<div class='form-actions'>` tag to wrap your submit/reset/back/etc buttons. To output multiple buttons simply use multiple arguments
 
+```
     // Button class from Bootstrapper
     Former::actions( Button::submit('Submit'), Button::reset('Reset') )
+```
 
-### Field builders
+### Other fields
 
 And the one class you'll be using the two thirds of the time :
 
+```
     Former::[classes]_[field]
+```
 
 This method analyze whatever unknown method you're trying to call and creates a field with it. It decomposes it as [classes]_[field] or [field].
+
 As classes you can call all Bootstrap classes working on fields : **span1** to **span12** and **mini** to **xxlarge**.
-
-## Former\Field
-
-This class is what you actually get when you create a field, which means the method listed underneath are only accessible as chained methods after a field was created. To put it simply :
-
-    // Here you're using Former
-    Former::populate($project)
-
-    // Here you're actually using the Field class wrapped in Former
-    Former::text('foo')
-
-A Former class stops being a field the second that field is printed out. Which means that you can do this :
-
-    $textField = Former::text('foo');
-    $textField->class('myclass')
-
-But can't do this :
-
-    echo Former::text('foo')
-    Former::class('myclass')
-
-Because fields are like little birds and once they fly away you can't get take care of them anymore.
 
 ### Interactions with the attributes
 
@@ -324,3 +212,39 @@ Possible mixed use.
     Former::select('foo')->placeholder('Select one option...')
 
 Create a ghost option set as disabled by default to serve as placeholder for the select.
+
+### Options
+
+This is a set of options that can be set to modify Former's behavior.
+
+    Former::setOption('translate_from', [string]) ('validation.attributes')
+
+By default Former tries to translate most labels, legends and help texts. For that it first tries to translate the string passed as is, and then it tries to look in a special place that can be defined with this variable - defaulting to 'validation.attributes.mykey'.
+
+    Former::setOption('required_class', [string]) ('required')
+
+A class to add to fields that are set as required.
+
+    Former::setOption('default_form_type', [horizontal|vertical|inline|search]) ('horizontal')
+
+By default when you call `Former::open` a fallback form type gets assigned to the form – this is the option that says which one is that type. It can be any of those values, or null if you want don't want to use Bootstrap's form classes.
+
+    Former::setOption('fetch_errors', [boolean]) (true)
+
+Whenever you call the `open` method, if this option is set to true, Former will look into the Session array for a `Message` objects that would have been created by the `->with_errors()` method of `Redirect`. Which means that if on failed validation you do `Redirect::to()->with_errors()`, Former will automatically fetch said errors and display them on the corresponding fields without having to type anything.
+
+    Former::setOption('automatic_label', [boolean]) (true)
+
+Allows the user to turn on or off the automatic labeling feature. When it's on, if you give per example `foo` as a field name and no label, Former will assume `foo` is also to be used as label. Former will then attempt to translate it, capitalize it, and use it as label. With this option turned off, if no label is specific, no label tag will be printed out.
+
+    Former::setOption('live_validation', [boolean]) (true)
+
+Whether Former should try to apply Laravel's Validator rules as live validation attributes.
+
+    Former::setOption('push_checkboxes', [boolean]) (true)
+
+Whether checkboxes should always be present in the POST data, no matter if you checked them or not
+
+    Former::setOption('TwitterBootstrap3.labelWidths', array('large' => 2, 'small' => 3)) ?>
+
+Set the Bootstrap label width for your form.
