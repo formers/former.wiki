@@ -26,7 +26,7 @@ You can mix it up however you want as long as each block remain intact (ie. you 
 
 ### Standard elements
 
-Note that the first argument to all elements will be used as the `name` attribute for that element. If no label is given, Former will use `ucfirst($name)` to generate a label.
+Note that the first argument specifies the `name` attribute. If no label is given, Former will use `ucfirst($name)` to generate a label.
 
     <?= Former::open() ?>
     <?= Former::hidden('foo')->value(1) ?>
