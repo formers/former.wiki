@@ -162,7 +162,7 @@ Prepends one or more icons/text/buttons to the current field. Those functions us
 
 Adds specified class attributes to the parent control-group.
 
-### Options
+## Options
 
 This is a set of options that can be set to modify Former's behavior.
 
