@@ -1,6 +1,4 @@
-## Former objects
-
-All Former objects must be cast to a string or `->render()`'d in order to do anything useful.
+## Former object types
 
 ### Open
 
