@@ -23,7 +23,7 @@ Require Former package using Composer:
 
     composer require anahkiasen/former   # For Laravel 4, use anahkiasen/former:~3.5
 
-Then run "composer update". Next modify your `app/config/app.php`. In the `providers` array add :
+Then run "composer update". Next modify your `config/app.php`. In the `providers` array add :
 
     Former\FormerServiceProvider::class
 
