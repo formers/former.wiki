@@ -21,7 +21,7 @@ $form .= Former::close();
 ## Installation
 Require Former package using Composer:
 
-    composer require anahkiasen/former:4.0.*@dev   # For Laravel 4, use composer require anahkiasen/former:~3.5
+    composer require anahkiasen/former   # For Laravel 4, use anahkiasen/former:~3.5
 
 Then run "composer update". Next modify your `app/config/app.php`. In the `providers` array add :
 
