@@ -4,13 +4,15 @@ All Former objects must be cast to a string or `->render()`'d in order to do any
 
 ### Open
 
-    <?= Former::open([
-      'url' => 'foo/bar',
-      'method' => 'put',
-      'route' => 'route.name',
-      'action' => 'Controller@method',
-      'files' => true,
-    ]) ?>
+    <?=
+        Former::open([
+           'url' => 'foo/bar',
+           'method' => 'put',
+           'route' => 'route.name',
+           'action' => 'Controller@method',
+           'files' => true,
+        ])
+    ?>
 
 Open also support some magic methods:
 
