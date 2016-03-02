@@ -97,7 +97,7 @@ Creates a `<div class='form-actions'>` tag to wrap your submit/reset/back/etc bu
 
 Sets the label of a field to a string. If you're using Bootstrap this has a specific meaning since the label that will be created will automatically have the class `control-label`.
 
-### Classes
+### Bootstrap classes
 
 On any form element, you can add Bootstrap classes such as small/large/span1/span6/etc:
 
