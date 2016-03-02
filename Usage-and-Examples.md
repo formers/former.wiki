@@ -20,7 +20,7 @@ Open also support some magic methods:
     <?= Former::open_for_files() ?>          # enctype="multipart/form-data"
     <?= Former::vertical_open_for_files() ?> # combines both
 
-You can mix it up however you want as long as each block remain intact (ie. you can't do `secure_files_open_for_vertical` because that makes no sense). Former will also output the CSRF token automatically with the open tag.
+You can mix it up however you want as long as each block remain intact (ie. you can't do `files_open_for_vertical` because that makes no sense). Former will also output the CSRF token automatically with the open tag.
 
 ### Close
 
