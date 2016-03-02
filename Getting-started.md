@@ -19,26 +19,13 @@ $form .= Former::close();
 ```
 
 ## Installation
-### For Laravel 5
 Require Former package using Composer:
 
-    composer require anahkiasen/former:4.0.*@dev
+    composer require anahkiasen/former:4.0.*@dev   # For Laravel 4, use composer require anahkiasen/former:~3.5
 
 Then run "composer update". Next modify your `app/config/app.php`. In the `providers` array add :
 
     Former\FormerServiceProvider::class
-
-Add then alias Former's main class by adding its facade to the `aliases` array in the same file :
-
-    'Former' => 'Former\Facades\Former',
-
-### On Laravel 4
-
-Installing Former is easy as hell. Just type `composer require anahkiasen/former` and you're good to go!
-
-Just need to add Former's service provider to your Laravel application in `app/config/app.php`. In the `providers` array add :
-
-    'Former\FormerServiceProvider',
 
 Add then alias Former's main class by adding its facade to the `aliases` array in the same file :
 
@@ -50,7 +37,7 @@ Simply do `php artisan config:publish anahkiasen/former`
 
 ### Outside of a framework
 
-Same as for Laravel 4, add Former to your Composer file. Then do this :
+Add Former to your Composer file. Then do this :
 
 ```php
 use Former\Facades\Former;
