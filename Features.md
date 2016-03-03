@@ -7,6 +7,7 @@
 - [Datalists](#datalists)  
 - [Checkboxes and radios](#checkboxes-and-radios ) 
 - [Localization helpers](#localization-helpers) 
+- [Form value precedence](#form-value-precedence) 
 
 ## Out-of-the-box integration to Bootstrap and Foundation
 
