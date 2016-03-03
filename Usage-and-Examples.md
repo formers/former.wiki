@@ -47,8 +47,8 @@ Grouped checkboxes and radios allow you to specify multiple elements in a single
         ->checkboxes(['A' => 'foo[1]', 'B' => 'foo[2]'])
         ->check('foo[1]') ?> # Check grouped checkboxes by their name attribute
     <?= Former::radios('foo[]')
-        ->checkboxes(['A' => 'foo[1]', 'B' => 'foo[2]'])
-        ->radios(0) ?> # Check grouped radios by their value attribute
+        ->radios(['A' => 'foo[1]', 'B' => 'foo[2]'])
+        ->check(0) ?> # Check grouped radios by their value attribute
 
     # Long format
     <?= Former::checkboxes('foo[]')
