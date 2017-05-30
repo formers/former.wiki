@@ -98,7 +98,9 @@ if($validation->fails()) {
 
 Note that on the last example you never actually call Former, but Former will automatically detect the form errors from `Input::old()` based on the name of your fields.
 
-You can disable Former's automatic error fetching in the config or with: `Former::config('fetch_errors', false)`.
+To provide help text that is not overwritten with an error message, use `{!! Former::text('foo')->blockHelp('Help text') !!}`. Former only overrides an element's `->inlineHelp()` with the element's error message.
+
+You can disable Former's automatic error fetching in the config or with: `Former::config('fetch_errors', false)`
 
 ## Form populating
 
