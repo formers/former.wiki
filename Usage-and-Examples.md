@@ -98,6 +98,13 @@ You can use all Bootstrap classes from **span1** to **span12** and **mini** to *
 ```
 Adds a class to the current field **without** overwriting any existing one. This differs front `->class()` will — just like any attribute setter — overwrite any existing value.
 
+To add a class or other attribute on the Bootstrap form-group containing div, use the `onGroup` prefix:
+
+```php
+    <?= Former::text('foo')->onGroupAddClass('my_class') ?>
+    <?= Former::text('foo')->onGroupDataFoo('my_data') ?>
+```
+
 ### Force value
 ```php
     <?= Former::text('foo')->forceValue('my_value') ?>
