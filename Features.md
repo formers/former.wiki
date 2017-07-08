@@ -47,7 +47,7 @@ Former::framework('Nude');
 Former::framework('TwitterBootstrap3');
 ```
 
-Here is an example for Foundation :
+Here is an example for Foundation:
 
 ```php
 Former::framework('ZurbFoundation');
@@ -55,7 +55,7 @@ Former::framework('ZurbFoundation');
 Former::four_text('foo')->state('error')->help('bar')
 ```
 
-Outputs :
+Outputs:
 
 ```html
 <div class="error">
@@ -81,7 +81,7 @@ You may need to use Former differently according to how your code reacts after a
 
 ### If your render a view on failed validation (no redirection)
 ```php
-if($validation->fails()) {
+if ($validation->fails()) {
   Former::withErrors($validation);
   return View::make('myview');
 }
@@ -89,7 +89,7 @@ if($validation->fails()) {
 
 ### If your redirect on failed validation
 ```php
-if($validation->fails()) {
+if ($validation->fails()) {
   return Redirect::to('login')
     ->withErrors($validation);
 }
@@ -103,7 +103,7 @@ You can disable Former's automatic error fetching in the config or with: `Former
 
 ## Form populating
 
-You can populate a form with the `Former::populate` function, either by the usual passing of an array of values, like this :
+You can populate a form with the `Former::populate` function, either by the usual passing of an array of values, like this:
 
 ```php
 // Will populate the field 'name' with the value 'value'
@@ -118,7 +118,7 @@ Former::populate( Client::find(2) )
 
 Former will recognize the model and populate the field with the model's attribute. If here per example our client has a `name` set to 'Foo' and a `firstname` set to 'Bar', Former will look for fields named 'name' and 'firstname' and fill them respectively with 'Foo' and 'Bar'.
 
-Alternatively you can also populate a specific field after you've populated the whole form (for a relationship per example) by doing this :
+Alternatively you can also populate a specific field after you've populated the whole form (for a relationship per example) by doing this:
 
 ```php
 Former::populate($project)
@@ -128,7 +128,7 @@ Former::populateField('client', $project->client->name)
 
 For the rest of the form, filling fields is basically as easy as doing `->value('something')`.
 
-You can also use the results from an Eloquent/Fluent query as options for a select, like this :
+You can also use the results from an Eloquent/Fluent query as options for a select, like this:
 
 ```php
 Former::select('foo')->fromQuery(Client::all(), 'name', 'id')
@@ -231,7 +231,7 @@ Former::text('name')->state('error')
 
 In Former like in Laravel you can create a simple file field with `Former::file`. What's new, is you can also create a multiple files field by calling `Former::files` which which will generate `<input type="file" name="foo[]" multiple />`.
 
-One of the special method is the `->accept()` with which you can do the following :
+One of the special method is the `->accept()` with which you can do the following:
 
 ```php
 // Use a shortcut (image, video or audio)
@@ -302,7 +302,7 @@ You can change what value an unchecked checkbox possesses in the POST array via 
 
 ## Localization helpers
 
-By default, when creating a field, if no label is specified Former will use the field name by default. But Former also tries to translate it automatically. This also applies to checkboxes labels, help texts and form legends. Which means the following :
+By default, when creating a field, if no label is specified Former will use the field name by default. But Former also tries to translate it automatically. This also applies to checkboxes labels, help texts and form legends. Which means the following:
 
 ```php
 // This
@@ -320,11 +320,11 @@ Former::checkbox('rules')->text('my.translation')
 Former::legend('mylegend')
 ```
 
-Former will first try to translate the string in itself, ie `my.text` will return `__('my.text')` and if that fails, it will look for it in a fallback place. You can set where Former look for translations by changing the following variable : `Former::config('translate_from', [boolean])` (defaults to `validation.attributes`). Note that **it must be an array**.
+Former will first try to translate the string in itself, ie `my.text` will return `__('my.text')` and if that fails, it will look for it in a fallback place. You can set where Former look for translations by changing the following variable: `Former::config('translate_from', [boolean])` (defaults to `validation.attributes`). Note that **it must be an array**.
 
 ## Form value precedence
 
-To populate your field, Former set the following priorities to found values :
+To populate your field, Former set the following priorities to found values:
 
 * The `->forceValue()` method wins over everything – it's a special branch of `->value()` created to force a value in a field no matter what happens
 * Next is POST data – if a user just typed something in a field, chances are this *is* what they want to see in it next time
