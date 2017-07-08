@@ -159,7 +159,7 @@ Adds an inline/block help text to the current field. Both can be called (meaning
     <?= Former::text('foo')->append('bar') ?>
     <?= Former::text('foo')->prepend('bar') ?>
 ```
-Prepends one or more icons/text/buttons to the current field. Those functions use `func_get_args()` so you can per example do that :
+Prepends one or more icons/text/buttons to the current field. Those functions use `func_get_args()` so you can per example do that:
 ```php
     <?= Former::text('foo')->prepend('@', '$') ?>
 ```
