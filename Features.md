@@ -69,7 +69,6 @@ Outputs :
 You may also implement your own framework/way of doing this by setting a custom class for `Former::framework()` Like so:
 
 ```php
-
 // Custom framework
 Former::framework('CustomNameSpace\YourFramework');
 ```
