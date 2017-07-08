@@ -6,7 +6,7 @@ Former is used as a View helper – it provides a class that you can use directl
 <?= Former::close() ?>
 ```
 
-If you're using Twig or other more closed view templating systems, you can still use Former's classes outside :
+If you're using Twig or other more closed view templating systems, you can still use Former's classes outside:
 
 ```php
 $form = (string)Former::open()->method('GET');
