@@ -273,7 +273,16 @@ Former::checkboxes('checkme')
 
 // Create related checkboxes, and inline them
 Former::checkboxes('checkme')
-  ->checkboxes($checkboxes)->inline()
+  ->checkboxes($checkboxes)
+  ->inline()
+
+// Checkbox for multiple options with same name
+Former::checkboxes('checkme[]') // like in HTML the "[]" suffix makes it post an array
+  ->push(false) // no empty values between the selected option values
+  ->checkboxes([
+    'label' => ['value' => 147, 'checked' => true],
+    'label2' => ['value' => 398, 'checked' => false] // normal check() works only for single value checkboxes
+  ])
 
 // Everything that works on a checkbox also works on a radio element
 Former::radios('radio')
